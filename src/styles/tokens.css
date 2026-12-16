@@ -1,0 +1,32 @@
+:root {
+  /* Core Vintage Editorial Newspaper + Antique Gold Palette */
+  --color-antique-paper: #F5EEDC;
+  --color-aged-cream: #EFE4C8;
+  --color-pure-white: #FFFFFF;
+  --color-antique-gold: #C9A227;
+  --color-deep-gold: #B8860B;
+  --color-dark-ink: #1E1A16;
+  --color-dark-sepia: #3B2F23;
+  --color-faded-brown: #8B7355;
+  --color-light-gold: #E6D5A8;
+
+  /* Derived subtle tones for borders, overlays, and accessibility */
+  --color-ink-muted: rgba(30, 26, 22, 0.78);
+  --color-sepia-border: rgba(59, 47, 35, 0.22);
+  --color-gold-tint: rgba(201, 162, 39, 0.12);
+  --color-cream-panel: #FBF7EE;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Libre Baskerville', Georgia, serif;
+  --font-ui: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-typewriter: 'Special Elite', 'Courier New', monospace;
+
+  /* Spacing & Layout */
+  --container-max: 1260px;
+  --section-pad-y: clamp(3.5rem, 6vw, 5.5rem);
+  --gutter: clamp(1rem, 3vw, 2rem);
+
+  /* Transitions */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}

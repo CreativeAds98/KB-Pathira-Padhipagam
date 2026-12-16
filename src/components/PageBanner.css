@@ -1,0 +1,46 @@
+.page-editorial-banner {
+  background-color: rgba(196, 158, 102, 0.16);
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  border-bottom: 2px solid var(--color-dark-sepia);
+  position: relative;
+}
+
+.page-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--color-faded-brown);
+  margin-bottom: 1.15rem;
+}
+
+.page-breadcrumb a:hover {
+  color: var(--color-deep-gold);
+}
+
+.page-breadcrumb span[aria-current='page'] {
+  color: var(--color-dark-sepia);
+  font-weight: 600;
+}
+
+.page-banner-edition {
+  color: var(--color-deep-gold);
+  margin-bottom: 0.45rem;
+}
+
+.page-banner-title {
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  color: var(--color-dark-ink);
+  margin: 0;
+}
+
+.page-banner-subtitle {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.72;
+  color: var(--color-dark-sepia);
+  max-width: 720px;
+  margin: 0.75rem 0 0 0;
+}

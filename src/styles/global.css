@@ -1,0 +1,339 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #EBE0C8;
+  background-image: url('../assets/textures/parchment-bg.jpg');
+  background-size: cover;
+  background-position: center top;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--color-dark-ink);
+  font-family: var(--font-body);
+  font-size: 0.98rem;
+  line-height: 1.72;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle archival paper grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.038;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-deep-gold);
+  outline-offset: 3px;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+
+/* Section Backgrounds — transparent & translucent so parchment flows continuously */
+.section-paper {
+  background-color: transparent;
+  padding: clamp(2.75rem, 4.8vw, 4.25rem) 0;
+  position: relative;
+}
+
+.section-cream {
+  background-color: rgba(196, 158, 102, 0.14);
+  padding: clamp(2.75rem, 4.8vw, 4.25rem) 0;
+  border-top: 1px solid rgba(139, 98, 28, 0.32);
+  border-bottom: 1px solid rgba(139, 98, 28, 0.32);
+  position: relative;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: var(--color-dark-sepia);
+  margin: 0 0 0.65rem 0;
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.editorial-heading {
+  letter-spacing: 0.01em;
+}
+
+.typewriter-label {
+  font-family: var(--font-typewriter);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-faded-brown);
+  display: inline-block;
+}
+
+.ui-label {
+  font-family: var(--font-ui);
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-deep-gold);
+}
+
+.verify-badge {
+  display: inline-block;
+  font-family: var(--font-typewriter);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-dark-sepia);
+  background: rgba(201, 162, 39, 0.14);
+  border: 1px dashed var(--color-deep-gold);
+  padding: 0.1rem 0.42rem;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+/* Newspaper Rules & Ornamental Separators */
+.rule-double {
+  border: 0;
+  border-top: 1.5px solid var(--color-dark-sepia);
+  border-bottom: 1px solid var(--color-antique-gold);
+  height: 4px;
+  margin: 0;
+}
+
+.rule-gold-double {
+  border: 0;
+  border-top: 1px solid var(--color-antique-gold);
+  border-bottom: 1px solid var(--color-light-gold);
+  height: 4px;
+  margin: 0.85rem 0;
+}
+
+.rule-thin {
+  border: 0;
+  border-top: 1px solid rgba(59, 47, 35, 0.2);
+  margin: 0;
+}
+
+/* Parchment Archival Frame (transparent warm tint over antique paper) */
+.archival-frame {
+  position: relative;
+  border: 1px solid rgba(154, 111, 6, 0.5);
+  background-color: rgba(239, 226, 198, 0.42);
+  padding: 1.75rem;
+  box-shadow: inset 0 0 24px rgba(139, 115, 85, 0.1);
+}
+
+.archival-frame::before,
+.archival-frame::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--color-antique-gold);
+  border-style: solid;
+  pointer-events: none;
+}
+
+.archival-frame::before {
+  top: 5px;
+  left: 5px;
+  border-width: 1.5px 0 0 1.5px;
+}
+
+.archival-frame::after {
+  bottom: 5px;
+  right: 5px;
+  border-width: 0 1.5px 1.5px 0;
+}
+
+/* Sepia Photography Frame */
+.sepia-photo-frame {
+  position: relative;
+  padding: 6px;
+  background-color: rgba(239, 226, 198, 0.55);
+  border: 1px solid var(--color-antique-gold);
+  box-shadow: 0 8px 24px rgba(30, 26, 22, 0.12);
+  overflow: hidden;
+}
+
+.sepia-photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: sepia(0.32) contrast(0.96) saturate(0.84);
+  transition: transform 0.7s var(--ease-editorial), filter 0.5s ease;
+}
+
+.sepia-photo-frame:hover img {
+  transform: scale(1.025);
+  filter: sepia(0.2) contrast(1) saturate(0.92);
+}
+
+.sepia-photo-caption {
+  font-family: var(--font-typewriter);
+  font-size: 0.72rem;
+  color: var(--color-faded-brown);
+  padding: 0.55rem 0.25rem 0.15rem;
+  border-top: 1px solid var(--color-light-gold);
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.03em;
+  padding: 0.78rem 1.45rem;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: transform 0.25s var(--ease-editorial), background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  border: 1px solid transparent;
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: linear-gradient(180deg, #D4AC3B 0%, #B8860B 100%);
+  color: var(--color-dark-ink);
+  border-color: #9A6F06;
+  box-shadow: 0 4px 12px rgba(59, 47, 35, 0.16);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(180deg, #DFBA4D 0%, #C9981A 100%);
+  box-shadow: 0 6px 18px rgba(184, 134, 11, 0.28);
+}
+
+.btn-ink {
+  background-color: var(--color-dark-sepia);
+  color: var(--color-antique-paper);
+  border-color: var(--color-dark-ink);
+}
+
+.btn-ink:hover {
+  background-color: var(--color-dark-ink);
+  color: var(--color-light-gold);
+}
+
+.btn-outline {
+  background-color: rgba(251, 246, 234, 0.7);
+  color: var(--color-dark-sepia);
+  border-color: var(--color-antique-gold);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-dark-sepia);
+  color: var(--color-antique-paper);
+  border-color: var(--color-dark-sepia);
+}
+
+.btn-whatsapp {
+  background-color: rgba(251, 246, 234, 0.92);
+  color: var(--color-dark-sepia);
+  border-color: var(--color-antique-gold);
+}
+
+.btn-whatsapp:hover {
+  background-color: var(--color-aged-cream);
+  border-color: var(--color-dark-sepia);
+}
+
+.btn svg {
+  transition: transform 0.25s var(--ease-editorial);
+}
+
+.btn:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+/* Editorial Icon Box */
+.icon-frame {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid var(--color-antique-gold);
+  background: radial-gradient(circle at 30% 30%, #FBF6EA, #EFE4C8);
+  color: var(--color-deep-gold);
+  flex-shrink: 0;
+  transition: background-color 0.3s ease, transform 0.3s var(--ease-editorial);
+}
+
+.icon-frame-round {
+  border-radius: 50%;
+}
+
+/* Newspaper Column Divider */
+.col-divider-right {
+  border-right: 1px solid rgba(59, 47, 35, 0.22);
+}
+
+@media (max-width: 960px) {
+  .col-divider-right {
+    border-right: none;
+    border-bottom: 1px solid rgba(59, 47, 35, 0.22);
+    padding-bottom: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

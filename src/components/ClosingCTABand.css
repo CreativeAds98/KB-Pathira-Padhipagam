@@ -1,0 +1,44 @@
+.closing-gold-cta {
+  background: linear-gradient(
+    135deg,
+    var(--color-antique-gold) 0%,
+    var(--color-deep-gold) 100%
+  );
+  padding: clamp(3rem, 5vw, 4.25rem) 0;
+  border-top: 2px solid var(--color-dark-sepia);
+  border-bottom: 2px solid var(--color-dark-sepia);
+}
+
+.closing-cta-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.closing-cta-kicker {
+  color: var(--color-dark-ink);
+  opacity: 0.85;
+  margin-bottom: 0.45rem;
+}
+
+.closing-cta-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  color: var(--color-dark-ink);
+  margin: 0 0 0.5rem 0;
+}
+
+.closing-cta-sub {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-dark-ink);
+  margin: 0;
+}
+
+.closing-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
