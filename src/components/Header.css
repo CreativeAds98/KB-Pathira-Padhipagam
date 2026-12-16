@@ -62,7 +62,7 @@
 .masthead-logo-img {
   height: 58px;
   width: 148px;
-  object-fit: fill;
+  object-fit: contain;
 }
 
 /* Center Navigation */
@@ -314,6 +314,19 @@
 @media (max-width: 600px) {
   .hide-sm {
     display: none;
+  }
+
+  .masthead-edition-inner {
+    gap: 0.45rem;
+  }
+
+  .masthead-edition-bar .typewriter-label {
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+
+  .masthead-main {
+    padding: 0.5rem 0;
   }
 
   .masthead-logo-img {

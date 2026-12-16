@@ -558,6 +558,7 @@
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--color-dark-ink);
+  overflow-wrap: anywhere;
 }
 
 .placeholder-text {
@@ -597,6 +598,19 @@
   max-width: 360px;
 }
 
+/* Prevent grid items from overflowing their tracks */
+.intro-core-grid > *,
+.about-three-col > *,
+.services-overview-split > *,
+.editorial-highlight-split > *,
+.editorial-two-col-spread > *,
+.how-it-works-layout > *,
+.why-choose-grid > *,
+.testimonials-faq-split > *,
+.contact-split-grid > * {
+  min-width: 0;
+}
+
 /* Responsive Media Queries */
 @media (max-width: 1120px) {
   .core-services-four-row {
@@ -619,6 +633,10 @@
     padding: 0.5rem 0.25rem;
   }
 
+  .trust-strip-item:last-child {
+    border-bottom: none;
+  }
+
   .intro-core-grid,
   .about-three-col,
   .services-overview-split,
@@ -630,6 +648,15 @@
   .testimonials-faq-split,
   .contact-split-grid {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .editorial-highlight-reverse .sepia-photo-frame {
+    order: -1;
+  }
+
+  .editorial-split-rule {
+    margin: 2rem 0;
   }
 
   .intro-editorial-col,
@@ -647,5 +674,39 @@
   .why-benefits-two-col,
   .contact-two-col-info {
     grid-template-columns: 1fr;
+  }
+
+  .services-ledger-table thead {
+    display: none;
+  }
+
+  .services-ledger-table,
+  .services-ledger-table tbody,
+  .services-ledger-table tr,
+  .services-ledger-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .services-ledger-table tr {
+    padding: 0.8rem 0.9rem;
+    border-bottom: 1px solid rgba(184, 134, 11, 0.28);
+  }
+
+  .services-ledger-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .services-ledger-table td {
+    padding: 0.15rem 0;
+    border-bottom: none;
+  }
+
+  .editorial-spread-thumb {
+    height: 190px;
+  }
+
+  .contact-quick-btns .btn {
+    flex: 1 1 140px;
   }
 }

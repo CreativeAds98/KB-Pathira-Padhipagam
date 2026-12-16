@@ -5,6 +5,10 @@
   align-items: start;
 }
 
+.service-detail-grid > * {
+  min-width: 0;
+}
+
 .service-detail-hero-img {
   margin-bottom: 1.85rem;
   max-height: 430px;
@@ -146,9 +150,20 @@
 @media (max-width: 960px) {
   .service-detail-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
   .service-detail-sidebar {
     position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .service-cta-btns {
+    flex-direction: column;
+  }
+
+  .service-cta-btns .btn {
+    width: 100%;
   }
 }

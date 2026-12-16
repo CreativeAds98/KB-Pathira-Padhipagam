@@ -32,36 +32,29 @@ export default function SectionTitle({
 
       {flanked ? (
         <div
+          className="section-title-flanked-row"
           style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: '1.25rem',
             marginBottom: subtitle ? '0.65rem' : '0.35rem',
           }}
         >
           <span
+            className="section-title-flanked-line"
             style={{
-              flex: 1,
-              height: '1px',
               background:
                 'linear-gradient(90deg, transparent 0%, rgba(184,134,11,0.55) 100%)',
             }}
           />
           <h2
-            className="editorial-heading"
+            className="editorial-heading section-title-flanked-heading"
             style={{
-              fontSize: 'clamp(1.75rem, 3.2vw, 2.55rem)',
               color: dark ? 'var(--color-antique-paper)' : 'var(--color-dark-sepia)',
-              margin: 0,
-              whiteSpace: 'nowrap',
             }}
           >
             {title}
           </h2>
           <span
+            className="section-title-flanked-line"
             style={{
-              flex: 1,
-              height: '1px',
               background:
                 'linear-gradient(90deg, rgba(184,134,11,0.55) 0%, transparent 100%)',
             }}
@@ -71,7 +64,7 @@ export default function SectionTitle({
         <h2
           className="editorial-heading"
           style={{
-            fontSize: 'clamp(1.85rem, 3.4vw, 2.65rem)',
+            fontSize: 'clamp(1.6rem, 3.4vw, 2.65rem)',
             color: dark ? 'var(--color-antique-paper)' : 'var(--color-dark-sepia)',
             marginBottom: subtitle ? '0.65rem' : '0.85rem',
           }}

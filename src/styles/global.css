@@ -9,11 +9,14 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   padding: 0;
+  max-width: 100%;
   background-color: #EBE0C8;
   background-image: url('../assets/textures/parchment-bg.jpg');
   background-size: cover;
@@ -26,8 +29,14 @@ body {
   line-height: 1.72;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
+}
+
+.site-wrapper {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 /* Subtle archival paper grain overlay */
@@ -319,11 +328,205 @@ h1, h2, h3, h4 {
   border-right: 1px solid rgba(59, 47, 35, 0.22);
 }
 
+/* Shared Inner-Page Layout Helpers */
+.highlight-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.highlight-split > * {
+  min-width: 0;
+}
+
+.highlight-split-reverse {
+  grid-template-columns: 0.95fr 1.05fr;
+}
+
+.beliefs-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  font-size: 0.94rem;
+  line-height: 1.6;
+}
+
+.services-ledger-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.services-ledger-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.services-ledger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 0.4rem;
+  border-bottom: 1px solid rgba(184, 134, 11, 0.28);
+  transition: background-color 0.2s ease, padding-left 0.2s ease;
+}
+
+.services-ledger-row:last-child {
+  border-bottom: none;
+}
+
+.services-ledger-row:hover {
+  background-color: rgba(230, 213, 168, 0.28);
+  padding-left: 0.7rem;
+}
+
+.ledger-service-name {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-dark-sepia);
+}
+
+.ledger-service-covers {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.ledger-arrow {
+  color: var(--color-deep-gold);
+  flex-shrink: 0;
+}
+
+.service-panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  margin-bottom: 0.9rem;
+}
+
+.service-panel-num {
+  color: var(--color-deep-gold);
+}
+
+.service-panel-footer {
+  padding-top: 0.5rem;
+}
+
+.why-benefits-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.why-benefits-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.benefit-icon {
+  color: var(--color-deep-gold);
+  flex-shrink: 0;
+  margin-top: 0.22rem;
+}
+
+.why-closing-banner {
+  padding: 1.25rem;
+  background-color: rgba(239, 226, 198, 0.5);
+  border: 1px solid rgba(184, 134, 11, 0.4);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.why-closing-banner p {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.35rem;
+  line-height: 1.35;
+  color: var(--color-dark-sepia);
+  margin: 0;
+}
+
+.contact-detail-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin: 1.15rem 0 1.35rem;
+}
+
 @media (max-width: 960px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .highlight-split,
+  .highlight-split-reverse {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .highlight-split-reverse .sepia-photo-frame {
+    order: -1;
+  }
+
   .col-divider-right {
     border-right: none;
     border-bottom: 1px solid rgba(59, 47, 35, 0.22);
     padding-bottom: 1.5rem;
+    padding-right: 0 !important;
+  }
+}
+
+/* Flanked Section Title */
+.section-title-flanked-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+}
+
+.section-title-flanked-line {
+  flex: 1;
+  min-width: 24px;
+  height: 1px;
+}
+
+.section-title-flanked-heading {
+  font-size: clamp(1.55rem, 3.2vw, 2.55rem);
+  margin: 0;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .archival-frame {
+    padding: 1.2rem 1rem;
+  }
+
+  .section-title-flanked-row {
+    gap: 0.75rem;
+  }
+
+  .section-title-flanked-line {
+    min-width: 16px;
+  }
+
+  .btn {
+    padding: 0.72rem 1.15rem;
+    font-size: 0.86rem;
   }
 }
 

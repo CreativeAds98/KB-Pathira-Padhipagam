@@ -65,6 +65,7 @@
   font-size: 0.9rem;
   color: var(--color-aged-cream);
   transition: color 0.2s ease;
+  overflow-wrap: anywhere;
 }
 
 .footer-contact-item svg {
@@ -161,12 +162,17 @@ a.footer-contact-item:hover {
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
+  .footer-main {
+    padding-top: 2.75rem;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
+    gap: 2rem;
   }
 
   .site-footer {
-    padding-bottom: 4.5rem;
+    padding-bottom: 5rem;
   }
 }
