@@ -1,0 +1,47 @@
+.social-icons-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.social-icons-dark {
+  margin-top: 1rem;
+}
+
+.social-icons-light {
+  margin-top: 0.35rem;
+}
+
+.social-icon-badge {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.social-icons-dark .social-icon-badge {
+  border: 1px solid rgba(201, 162, 39, 0.45);
+  background-color: rgba(30, 26, 22, 0.35);
+  color: var(--color-antique-gold);
+}
+
+.social-icons-dark .social-icon-badge:hover {
+  border-color: var(--color-light-gold);
+  background-color: rgba(201, 162, 39, 0.14);
+  color: var(--color-light-gold);
+}
+
+.social-icons-light .social-icon-badge {
+  border: 1px solid rgba(184, 134, 11, 0.45);
+  background-color: rgba(245, 238, 220, 0.75);
+  color: var(--color-dark-sepia);
+}
+
+.social-icons-light .social-icon-badge:hover {
+  border-color: var(--color-deep-gold);
+  background-color: rgba(201, 162, 39, 0.18);
+  color: var(--color-deep-gold);
+}

@@ -6,14 +6,12 @@
 
 .footer-gold-trim {
   height: 4px;
-  background: linear-gradient(
-    90deg,
-    var(--color-dark-ink) 0%,
-    var(--color-antique-gold) 25%,
-    var(--color-light-gold) 50%,
-    var(--color-antique-gold) 75%,
-    var(--color-dark-ink) 100%
-  );
+  background: linear-gradient(90deg,
+      var(--color-dark-ink) 0%,
+      var(--color-antique-gold) 25%,
+      var(--color-light-gold) 50%,
+      var(--color-antique-gold) 75%,
+      var(--color-dark-ink) 100%);
 }
 
 .footer-main {

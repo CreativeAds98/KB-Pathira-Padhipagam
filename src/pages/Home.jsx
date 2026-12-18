@@ -28,6 +28,7 @@ import FAQAccordion from '../components/FAQAccordion';
 import ContactForm from '../components/ContactForm';
 import ClosingCTABand from '../components/ClosingCTABand';
 import SeoHead from '../components/SeoHead';
+import SocialIcons from '../components/SocialIcons';
 
 import vintageDeedsImg from '../assets/documents/vintage-deeds.jpg';
 import consultationImg from '../assets/documents/consultation.jpg';
@@ -591,15 +592,8 @@ export default function Home() {
                   <div className="contact-detail-row">
                     <AtSign size={16} />
                     <div>
-                      <span className="detail-label">Instagram</span>
-                      <a
-                        href={BRAND.instagramHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="detail-val"
-                      >
-                        {BRAND.instagramHandle}
-                      </a>
+                      <span className="detail-label">Social Media</span>
+                      <SocialIcons variant="light" />
                     </div>
                   </div>
 

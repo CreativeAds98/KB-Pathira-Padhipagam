@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
-import { Phone, MapPin, MessageCircle, AtSign } from 'lucide-react';
+import { Phone, MapPin } from 'lucide-react';
 import kbLogo from '../assets/logo/kb-logo.png';
 import { BRAND, FOOTER_CONTENT } from '../data/siteContent';
+import SocialIcons from './SocialIcons';
 import './Footer.css';
 
 export default function Footer() {
@@ -26,29 +27,12 @@ export default function Footer() {
                 <Phone size={15} />
                 <span>{BRAND.phoneDisplay}</span>
               </a>
-              <a
-                href={BRAND.whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-contact-item"
-              >
-                <MessageCircle size={15} />
-                <span>WhatsApp Support</span>
-              </a>
               <div className="footer-contact-item">
                 <MapPin size={15} />
                 <span>{BRAND.location}</span>
               </div>
-              <a
-                href={BRAND.instagramHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="footer-contact-item"
-              >
-                <AtSign size={15} />
-                <span>{BRAND.instagramHandle}</span>
-              </a>
             </div>
+            <SocialIcons variant="dark" />
           </div>
 
           {/* Column 2: Quick Links */}
@@ -72,12 +56,6 @@ export default function Footer() {
               </li>
               <li>
                 <Link to="/contact">Contact</Link>
-              </li>
-              <li>
-                <a href="#footer-privacy">Privacy Policy</a>
-              </li>
-              <li>
-                <a href="#footer-disclaimer">Disclaimer</a>
               </li>
             </ul>
           </div>

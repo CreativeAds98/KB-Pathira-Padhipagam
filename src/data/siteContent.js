@@ -10,7 +10,9 @@ export const BRAND = {
   whatsappGreeting:
     'Hello! Welcome to KB Pathira Padhipagam, Coimbatore. How can we help with your property registration or document verification today?',
   instagramHandle: '@kb_pathira_padhipagam',
-  instagramHref: 'https://www.instagram.com/kb_pathira_padhipagam/',
+  instagramHref: 'https://www.instagram.com/kb_pathira_padhipagam',
+  facebookHref: 'https://www.facebook.com/',
+  youtubeHref: 'https://www.youtube.com/',
   addressPlaceholder: '[CLIENT TO PROVIDE — Full Coimbatore Office Address]',
   workingHoursPlaceholder: '[CLIENT TO PROVIDE — Office Working Hours]',
   emailPlaceholder: '[CLIENT TO PROVIDE — Official Email Address]',
